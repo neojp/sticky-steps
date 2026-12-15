@@ -282,9 +282,26 @@ export function createStickySteps( root, options = {} ) {
 		track();
 	}
 
+	// Crossing the breakpoint: drop any glide in progress and start fresh
+	function reset() {
+		window.clearTimeout( timer );
+		glideTarget = null;
+		dotJump = null;
+		restY = window.scrollY;
+		refresh();
+	}
+
+	// Layout changes that don't resize the window (a banner closing, fonts or images
+	// loading, a header changing height) resize the pin or the root: the pin is
+	// 100svh minus the offset, and the root is as tall as the steps
+	const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver( refresh );
+
 	function destroy() {
 		window.clearTimeout( timer );
 		controller.abort();
+		if ( observer ) {
+			observer.disconnect();
+		}
 	}
 
 	dotButtons.forEach( ( button, i ) => {
@@ -311,7 +328,17 @@ export function createStickySteps( root, options = {} ) {
 			listen
 		);
 	}
-	window.addEventListener( 'resize', refresh, listen );
+	if ( observer ) {
+		observer.observe( root );
+		if ( pin ) {
+			observer.observe( pin );
+		}
+	} else {
+		window.addEventListener( 'resize', refresh, listen );
+	}
+	if ( media && typeof media.addEventListener === 'function' ) {
+		media.addEventListener( 'change', reset, { signal: controller.signal } );
+	}
 	refresh();
 
 	return {

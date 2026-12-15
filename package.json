@@ -1,6 +1,6 @@
 {
   "name": "sticky-steps",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Scroll story with a pinned media column and steps that settle one at a time in the scroll direction. No dependencies.",
   "private": true,
   "license": "UNLICENSED",

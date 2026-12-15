@@ -80,6 +80,17 @@ for ( const [ width, height, scale ] of [ [ 1440, 900, 1 ], [ 1366, 768, 1.25 ] 
 	failed += dotOk ? 0 : 1;
 	console.log( `${ dotOk ? 'ok  ' : 'FAIL' } ${ width }x${ height }@${ scale } dot click active steps seen: ${ seen } (want 0,3)` );
 
+	// The header grows without any scrolling or window resize: the ResizeObserver
+	// must pick up the new offset, so a dot click centers the step below the new header
+	await page.evaluate( () => document.querySelector( '.sticky-steps' ).style.setProperty( '--sticky-steps-offset', '160px' ) );
+	await page.waitForTimeout( 300 );
+	await page.click( '[data-dot-button="1"]' );
+	await page.waitForTimeout( 1500 );
+	const afterOffset = await current();
+	const offsetOk = afterOffset === 1;
+	failed += offsetOk ? 0 : 1;
+	console.log( `${ offsetOk ? 'ok  ' : 'FAIL' } ${ width }x${ height }@${ scale } header grows to 160px, click dot 2: ${ afterOffset } (want 1)` );
+
 	assert.deepEqual( errors, [], 'page errors' );
 	await page.context().close();
 }

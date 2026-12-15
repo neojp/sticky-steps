@@ -128,7 +128,7 @@ const steps = createStickySteps( document.querySelector( '#story' ), {
 
 steps.goTo( 2 );     // glide to the third step
 steps.index;         // the active step
-steps.refresh();     // re-measure after a layout change
+steps.refresh();     // re-measure (rarely needed: a ResizeObserver already does it)
 steps.destroy();     // remove every listener
 ```
 
@@ -163,6 +163,8 @@ steps.destroy();     // remove every listener
 - **Settling** waits for `scrollend` (Chrome 114+, Firefox 109+, Safari 26+) plus 90 ms, or 150 ms without scroll events in older browsers. `scrollend` waits for the user to lift their fingers and for momentum to stop.
 - **Taking over:** any wheel, touch, key or pointer input cancels a glide in progress, and the new scroll is measured from there.
 - **Dots:** clicking a dot keeps only that dot active while the page glides past the steps in between. Clicking the current step's dot does nothing.
+- **Layout changes:** a `ResizeObserver` watches the pin and the root. The pin is `100svh` minus the offset and the root is as tall as the steps, so a header changing height, a banner closing, fonts or images loading, or the window resizing all re-measure the offset and the active step, without needing a scroll. Browsers without `ResizeObserver` fall back to the window `resize` event.
+- **Crossing the breakpoint** (the `media` query changes) drops any glide in progress.
 - **Small screens** (when `media` doesn't match): nothing settles; style the steps as a plain stack.
 - **Reduced motion:** glides jump instead.
 
@@ -185,5 +187,5 @@ steps.destroy();     // remove every listener
 ```bash
 npm run demo   # http://127.0.0.1:8080/demo/
 npm install && npx playwright install chromium
-npm test       # walk-through in Chromium at 1440x900 and 1366x768 @125%
+npm test       # walk-through in Chromium at 1440x900 and 1366x768 @125%, plus a header-height change
 ```
