@@ -1,0 +1,122 @@
+/*
+ * sticky-steps: optional base layout.
+ *
+ * Use it as is, override the custom properties, or skip it and write the same few rules
+ * in your own CSS or utility classes (see the README for a Tailwind version).
+ *
+ * --sticky-steps-offset: height of a fixed header above the block. The pinned media and
+ *   each step are 100svh minus this. The script reads the pin's computed `top`, so the two
+ *   always agree.
+ * The breakpoint below must match the script's `media` option (default 1024px).
+ */
+
+.sticky-steps {
+	--sticky-steps-offset: 0px;
+	--sticky-steps-media-width: 50%;
+	--sticky-steps-dot-size: 10px;
+	--sticky-steps-dot-color: currentColor;
+
+	position: relative;
+}
+
+.sticky-steps__pin {
+	position: relative;
+	min-height: 320px;
+}
+
+.sticky-steps__media {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.sticky-steps__steps {
+	display: flex;
+	flex-direction: column;
+	gap: 4rem;
+	padding: 4rem 1.5rem;
+}
+
+.sticky-steps__dots {
+	display: none;
+}
+
+@media (min-width: 1024px) {
+	.sticky-steps__layout {
+		display: grid;
+		grid-template-columns: var(--sticky-steps-media-width) 1fr;
+		align-items: start;
+	}
+
+	.sticky-steps__pin {
+		position: sticky;
+		top: var(--sticky-steps-offset);
+		height: calc(100svh - var(--sticky-steps-offset));
+	}
+
+	.sticky-steps__steps {
+		gap: 0;
+		padding-block: 0;
+	}
+
+	.sticky-steps__step {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		min-height: calc(100svh - var(--sticky-steps-offset));
+	}
+
+	.sticky-steps__dots {
+		position: absolute;
+		top: 50%;
+		left: 100%;
+		z-index: 1;
+		display: flex;
+		flex-direction: column;
+		margin: 0 0 0 24px;
+		padding: 0;
+		list-style: none;
+		transform: translateY(-50%);
+	}
+}
+
+/* Dot buttons: a 20px click area around a small dot */
+.sticky-steps__dot-button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 20px;
+	height: 20px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: none;
+	color: inherit;
+	cursor: pointer;
+}
+
+.sticky-steps__dot-button:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 1px;
+}
+
+.sticky-steps__dot {
+	width: var(--sticky-steps-dot-size);
+	height: var(--sticky-steps-dot-size);
+	border: 1px solid var(--sticky-steps-dot-color);
+	border-radius: 50%;
+	transition: background-color 0.2s;
+}
+
+.sticky-steps__dot[data-active] {
+	background-color: var(--sticky-steps-dot-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sticky-steps__dot {
+		transition: none;
+	}
+}

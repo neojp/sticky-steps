@@ -1,0 +1,35 @@
+{
+  "name": "sticky-steps",
+  "version": "0.1.0",
+  "description": "Scroll story with a pinned media column and steps that settle one at a time in the scroll direction. No dependencies.",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "./src/sticky-steps.js",
+  "module": "./src/sticky-steps.js",
+  "exports": {
+    ".": "./src/sticky-steps.js",
+    "./css": "./src/sticky-steps.css",
+    "./sticky-steps.css": "./src/sticky-steps.css"
+  },
+  "files": [
+    "src"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "demo": "node scripts/serve.mjs 8080",
+    "test": "node test/sticky-steps.test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  },
+  "keywords": [
+    "scroll",
+    "sticky",
+    "scrollytelling",
+    "steps",
+    "snap"
+  ]
+}

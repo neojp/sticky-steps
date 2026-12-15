@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>sticky-steps demo</title>
+	<link rel="stylesheet" href="../src/sticky-steps.css">
+	<style>
+		html { scrollbar-gutter: stable; }
+		body { margin: 0; font: 18px/1.5 system-ui, sans-serif; color: #171c4b; }
+		header { position: fixed; inset: 0 0 auto; z-index: 10; height: 80px; display: flex; align-items: center; padding: 0 24px; background: #fff; box-shadow: 0 1px 0 #0001; }
+		main { padding-top: 80px; }
+		.filler { min-height: 120vh; display: grid; place-items: center; background: #e9edf5; }
+		.filler--end { background: #fff; }
+		.sticky-steps { --sticky-steps-offset: 80px; background: #171c4b; color: #fff; }
+		.sticky-steps__media { background: linear-gradient(135deg, #28509c, #d5442f); }
+		.sticky-steps__step h2 { margin: 0 0 0.5em; font-size: 2.25rem; line-height: 1.1; }
+		.sticky-steps__step h2 strong { color: #ff8a73; }
+		.sticky-steps__step p { margin: 0; max-width: 30em; }
+		@media (min-width: 1024px) { .sticky-steps__steps { padding-inline: 96px 48px; } }
+	</style>
+</head>
+<body>
+	<header><strong>sticky-steps</strong>&nbsp;demo</header>
+	<main>
+		<section class="filler"><p>Scroll down</p></section>
+
+		<section class="sticky-steps" data-sticky-steps>
+			<div class="sticky-steps__layout">
+				<div class="sticky-steps__pin" data-sticky-pin>
+					<div class="sticky-steps__media" role="img" aria-label="Placeholder"></div>
+					<ol class="sticky-steps__dots" aria-label="Steps">
+						<li><button class="sticky-steps__dot-button" type="button" data-dot-button="0" aria-label="Go to step 1 of 4"><span class="sticky-steps__dot" data-dot></span></button></li>
+						<li><button class="sticky-steps__dot-button" type="button" data-dot-button="1" aria-label="Go to step 2 of 4"><span class="sticky-steps__dot" data-dot></span></button></li>
+						<li><button class="sticky-steps__dot-button" type="button" data-dot-button="2" aria-label="Go to step 3 of 4"><span class="sticky-steps__dot" data-dot></span></button></li>
+						<li><button class="sticky-steps__dot-button" type="button" data-dot-button="3" aria-label="Go to step 4 of 4"><span class="sticky-steps__dot" data-dot></span></button></li>
+					</ol>
+				</div>
+				<div class="sticky-steps__steps">
+					<div class="sticky-steps__step" data-step><h2>Step <strong>one</strong></h2><p>One wheel notch or a short swipe moves one step.</p></div>
+					<div class="sticky-steps__step" data-step><h2>Step <strong>two</strong></h2><p>It glides in the direction you scrolled and never pulls back.</p></div>
+					<div class="sticky-steps__step" data-step><h2>Step <strong>three</strong></h2><p>The dots are buttons that glide to their step.</p></div>
+					<div class="sticky-steps__step" data-step><h2>Step <strong>four</strong></h2><p>After the last step, the page scrolls on freely.</p></div>
+				</div>
+			</div>
+		</section>
+
+		<section class="filler filler--end"><p>The rest of the page</p></section>
+	</main>
+	<script type="module">
+		import { initStickySteps } from '../src/sticky-steps.js';
+		window.stickySteps = initStickySteps();
+	</script>
+</body>
+</html>
