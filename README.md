@@ -189,3 +189,7 @@ npm run demo   # http://127.0.0.1:8080/demo/
 npm install && npx playwright install chromium
 npm test       # walk-through in Chromium at 1440x900 and 1366x768 @125%, plus a header-height change
 ```
+
+## License
+
+[MIT](LICENSE) © 2026 Joan Piedra
