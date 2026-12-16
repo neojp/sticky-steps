@@ -22,10 +22,10 @@ flowchart LR
 
 ## Install
 
-The repo is private, so install it from GitHub over SSH (pin a tag or commit):
+Install it from GitHub (pin a tag or commit):
 
 ```bash
-npm install git+ssh://git@github.com/neojp/sticky-steps.git#v0.1.0
+npm install github:neojp/sticky-steps#v0.1.1
 ```
 
 Or copy `src/sticky-steps.js` (and optionally `src/sticky-steps.css`) into the project.
